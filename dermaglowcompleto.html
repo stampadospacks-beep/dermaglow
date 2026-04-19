@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DermaGlow</title>
+  <style>
+
+    /* Estilos generales */
+    body {
+      margin: 0;
+      font-family: 'DM Sans', sans-serif;
+      color: #333;
+    }
+
+    /* ---- NAVEGACION ---- */
+    nav {
+      background-color: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .logo {
+      font-family: 'Caveat', cursive;
+      font-size: 28px;
+      color: #3d8b3d;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+    }
+
+    .nav-links a:hover {
+      color: #5cb85c;
+    }
+
+    .boton-contacto {
+      background-color: #5cb85c;
+      color: white !important;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+
+    /* ---- HERO / BANNER PRINCIPAL ---- */
+    .hero {
+      background-color: #a5d6a7;
+      padding: 60px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-texto h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 80px;
+      color: white;
+      margin: 0;
+      line-height: 1;
+    }
+
+    .hero-texto p {
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      color: white;
+      margin-top: 10px;
+    }
+
+    .hero-texto a {
+      display: inline-block;
+      margin-top: 15px;
+      background-color: #3d8b3d;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+    }
+
+    .hero-imagen {
+      font-size: 120px;
+    }
+
+    /* ---- BARRA DE BUSQUEDA ---- */
+    .busqueda {
+      padding: 20px 40px;
+      display: flex;
+      gap: 0;
+      max-width: 800px;
+      margin: 20px auto;
+    }
+
+    .busqueda input {
+      flex: 1;
+      padding: 14px 20px;
+      border: 2px solid #ddd;
+      border-right: none;
+      border-radius: 8px 0 0 8px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .busqueda button {
+      padding: 14px 30px;
+      background-color: #5cb85c;
+      color: white;
+      border: none;
+      border-radius: 0 8px 8px 0;
+      font-size: 16px;
+      cursor: pointer;
+      font-family: 'Caveat', cursive;
+      font-weight: bold;
+    }
+
+    .busqueda button:hover {
+      background-color: #3d8b3d;
+    }
+
+    /* ---- TITULOS DE SECCION ---- */
+    .titulo-seccion {
+      font-family: 'Caveat', cursive;
+      font-size: 32px;
+      padding: 0 40px;
+      margin-bottom: 20px;
+    }
+
+    /* ---- MEJOR VENDIDOS ---- */
+    .seccion {
+      padding: 20px 40px 40px;
+    }
+
+    .productos {
+      display: flex;
+      gap: 20px;
+    }
+
+    .tarjeta-producto {
+      flex: 1;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .tarjeta-producto:hover {
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .tarjeta-producto .imagen {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+    }
+
+    .tarjeta-producto .info {
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tarjeta-producto .info a {
+      text-decoration: none;
+      color: #333;
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+    }
+
+    .tarjeta-producto .info a:hover {
+      color: #5cb85c;
+    }
+
+    .estrellas {
+      color: orange;
+      font-size: 14px;
+    }
+
+    .bg-verde  { background-color: #c8e6c9; }
+    .bg-naranja { background-color: #ffe0b2; }
+    .bg-azul   { background-color: #b3e5fc; }
+    .bg-amarillo { background-color: #fff9c4; }
+    .bg-rosa   { background-color: #f8bbd0; }
+    .bg-lila   { background-color: #e1bee7; }
+
+    /* ---- CATEGORIAS (Vitamina C, Niacinamida, Serum) ---- */
+    .categorias {
+      display: flex;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .tarjeta-categoria {
+      flex: 1;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .tarjeta-categoria .imagen-grande {
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+
+    .tarjeta-categoria .pie {
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tarjeta-categoria .pie span {
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    /* ---- LO MAS DESTACADO ---- */
+    .destacado {
+      padding: 40px;
+      background-color: #f9f9f9;
+    }
+
+    .destacado-cards {
+      display: flex;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .destacado-item {
+      flex: 1;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+
+    .circulo {
+      width: 50px;
+      height: 50px;
+      border: 2px solid #5cb85c;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #5cb85c;
+      flex-shrink: 0;
+    }
+
+    .destacado-item h3 {
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      margin: 0 0 6px;
+    }
+
+    .destacado-item p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* ---- NATURALES ---- */
+    .naturales {
+      display: flex;
+    }
+
+    .naturales-fotos {
+      width: 50%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .naturales-fotos div {
+      height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 70px;
+    }
+
+    .naturales-texto {
+      width: 50%;
+      background-color: #a8c5a0;
+      padding: 50px 40px;
+      color: white;
+    }
+
+    .naturales-texto h2 {
+      font-family: 'Caveat', cursive;
+      font-size: 30px;
+      margin: 0 0 10px;
+    }
+
+    .naturales-texto h3 {
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      margin: 20px 0 6px;
+    }
+
+    .naturales-texto p {
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .linea-divisora {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.4);
+      margin: 18px 0;
+    }
+
+    /* ---- QUE QUIERES ENCONTRAR ---- */
+    .que-seccion {
+      padding: 40px;
+    }
+
+    .que-cards {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .que-card {
+      flex: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #ddd;
+      cursor: pointer;
+    }
+
+    .que-card .foto {
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+
+    .que-card .texto-overlay {
+      background-color: #a8c5a0;
+      color: white;
+      padding: 16px;
+    }
+
+    .que-card .texto-overlay h3 {
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      margin: 0 0 6px;
+    }
+
+    .que-card .texto-overlay p {
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .que-card .ver-mas {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .que-card .ver-mas a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .boton-flecha {
+      width: 32px;
+      height: 32px;
+      background-color: #5cb85c;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    /* ---- CONTACTO ---- */
+    .contacto {
+      padding: 40px;
+      text-align: center;
+    }
+
+    .contacto h2 {
+      font-family: 'Caveat', cursive;
+      font-size: 36px;
+      margin-bottom: 30px;
+    }
+
+    .formulario {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .formulario label {
+      display: block;
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .formulario input,
+    .formulario textarea {
+      width: 100%;
+      padding: 14px;
+      background-color: #d4edda;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      margin-bottom: 18px;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    .formulario textarea {
+      height: 140px;
+      resize: none;
+    }
+
+    .formulario button {
+      width: 100%;
+      padding: 14px;
+      background-color: #5cb85c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .formulario button:hover {
+      background-color: #3d8b3d;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      border-top: 1px solid #ddd;
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 30px;
+    }
+
+    .footer-newsletter h3 {
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      margin: 0 0 20px;
+    }
+
+    .footer-newsletter input {
+      border: none;
+      border-bottom: 1px solid #aaa;
+      padding: 8px 0;
+      width: 100%;
+      font-size: 15px;
+      background: transparent;
+      outline: none;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .footer-newsletter button {
+      background-color: #5cb85c;
+      color: white;
+      border: none;
+      padding: 12px 0;
+      width: 100%;
+      border-radius: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #333;
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+    }
+
+    .footer-links a:hover {
+      color: #5cb85c;
+    }
+
+    .footer-redes {
+      display: flex;
+      gap: 15px;
+    }
+
+    .icono-red {
+      width: 40px;
+      height: 40px;
+      border: 2px solid #333;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #333;
+      font-size: 16px;
+    }
+
+    .icono-red:hover {
+      border-color: #5cb85c;
+      color: #5cb85c;
+    }
+
+    /* ---- BOTON FAVORITO ---- */
+    .tarjeta-producto {
+      position: relative;
+    }
+
+    .btn-fav {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+      z-index: 10;
+    }
+
+    .btn-fav:hover {
+      transform: scale(1.2);
+    }
+
+    .btn-fav.activo {
+      color: #e05a5a;
+    }
+
+    /* ---- CURSOR POINTER EN CIRCULO ACORDEON ---- */
+    .circulo {
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+      user-select: none;
+    }
+
+    .circulo:hover {
+      background-color: #5cb85c;
+      color: white;
+    }
+
+    .circulo.abierto {
+      background-color: #3d8b3d;
+      color: white;
+    }
+
+    /* ---- TOAST (notificación flotante) ---- */
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #3d8b3d;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: 'Caveat', cursive;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    #toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACION -->
+  <nav>
+    <a href="#" class="logo">🌿 DermaGlow</a>
+    <ul class="nav-links">
+      <li><a href="#">INICIO</a></li>
+      <li><a href="#">PRODUCTOS</a></li>
+      <li><a href="#">SERVICIOS</a></li>
+      <li><a href="#">OFERTAS</a></li>
+      <li><a href="#">FAQ'S</a></li>
+      <li><a href="#contacto" class="boton-contacto">CONTÁCTANOS</a></li>
+    </ul>
+  </nav>
+
+  <!-- BANNER PRINCIPAL -->
+  <div class="hero">
+    <div class="hero-texto">
+      <h1>Glowy<br>Skin</h1>
+      <p>Sorprende a Mamá con productos naturales de belleza.</p>
+      <a href="#">Ver Más →</a>
+    </div>
+    <div class="hero-imagen">🧴</div>
+  </div>
+
+  <!-- BARRA DE BUSQUEDA -->
+  <div class="busqueda">
+    <input type="text" id="campoBusqueda" placeholder="inicia tu búsqueda" onkeydown="if(event.key==='Enter') buscar()">
+    <button onclick="buscar()">BUSCAR</button>
+  </div>
+  <div id="resultadoBusqueda" style="text-align:center; padding: 8px 40px; font-size:14px; color:#5cb85c; display:none;"></div>
+
+  <!-- MEJOR VENDIDOS -->
+  <div class="seccion">
+    <h2 class="titulo-seccion">MEJOR VENDIDOS</h2>
+    <!-- MEJOR VENDIDOS -->
+    <div class="productos">
+
+      <div class="tarjeta-producto">
+        <button class="btn-fav" onclick="toggleFav(this)" title="Agregar a favoritos">♡</button>
+        <div class="imagen bg-verde">🌿</div>
+        <div class="info">
+          <a href="#" onclick="comprar(event, 'Sérum con Bakuchiol')">COMPRA AQUÍ</a>
+          <span class="estrellas">★ 4.5</span>
+        </div>
+        <p style="padding: 0 12px 12px; font-size: 13px; color: #666;">Sérum con Bakuchiol</p>
+      </div>
+
+      <div class="tarjeta-producto">
+        <button class="btn-fav" onclick="toggleFav(this)" title="Agregar a favoritos">♡</button>
+        <div class="imagen bg-naranja">☀️</div>
+        <div class="info">
+          <a href="#" onclick="comprar(event, 'Protector Solar Crema Gel')">COMPRA AQUÍ</a>
+          <span class="estrellas">★ 4.5</span>
+        </div>
+        <p style="padding: 0 12px 12px; font-size: 13px; color: #666;">Protector Solar Crema Gel</p>
+      </div>
+
+      <div class="tarjeta-producto">
+        <button class="btn-fav" onclick="toggleFav(this)" title="Agregar a favoritos">♡</button>
+        <div class="imagen bg-azul">🧳</div>
+        <div class="info">
+          <a href="#" onclick="comprar(event, 'Kit Mini Travel')">COMPRA AQUÍ</a>
+          <span class="estrellas">★ 4.5</span>
+        </div>
+        <p style="padding: 0 12px 12px; font-size: 13px; color: #666;">Kit Mini Travel</p>
+      </div>
+
+      <div class="tarjeta-producto">
+        <button class="btn-fav" onclick="toggleFav(this)" title="Agregar a favoritos">♡</button>
+        <div class="imagen bg-amarillo">💛</div>
+        <div class="info">
+          <a href="#" onclick="comprar(event, 'Suero Facial Despigmentante')">COMPRA AQUÍ</a>
+          <span class="estrellas">★ 4.5</span>
+        </div>
+        <p style="padding: 0 12px 12px; font-size: 13px; color: #666;">Suero Facial Despigmentante</p>
+      </div>
+
+    </div>
+
+    <!-- CATEGORIAS DE PRODUCTOS -->
+    <div class="categorias">
+
+      <div class="tarjeta-categoria">
+        <div class="imagen-grande bg-naranja">🍊</div>
+        <div class="pie">
+          <span>Vitamina C</span>
+          <span>→</span>
+        </div>
+      </div>
+
+      <div class="tarjeta-categoria">
+        <div class="imagen-grande bg-rosa">✨</div>
+        <div class="pie">
+          <span>Niacinamida</span>
+          <span>→</span>
+        </div>
+      </div>
+
+      <div class="tarjeta-categoria">
+        <div class="imagen-grande bg-azul">💧</div>
+        <div class="pie">
+          <span>Serum</span>
+          <span>→</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LO MAS DESTACADO -->
+  <div class="destacado">
+    <h2 class="titulo-seccion" style="padding: 0;">LO MÁS DESTACADO</h2>
+    <div class="destacado-cards">
+
+      <div class="destacado-item">
+        <div class="circulo" onclick="toggleAcordeon(this)" title="Ver más">+</div>
+        <div>
+          <h3>Escucha a tu cuerpo</h3>
+          <p class="texto-acordeon" style="display:none;">Tu piel habla todos los días, es hora de escucharla y entenderla para que pueda expresar todo lo que eres.</p>
+        </div>
+      </div>
+
+      <div class="destacado-item">
+        <div class="circulo" onclick="toggleAcordeon(this)" title="Ver más">+</div>
+        <div>
+          <h3>Como lo hacemos</h3>
+          <p class="texto-acordeon" style="display:none;">La elaboración de cosmética natural implica la creación de productos para el cuidado de la piel utilizando ingredientes de origen natural, evitando componentes sintéticos.</p>
+        </div>
+      </div>
+
+      <div class="destacado-item">
+        <div class="circulo" onclick="toggleAcordeon(this)" title="Ver más">+</div>
+        <div>
+          <h3>Producto dermatológicamente probado</h3>
+          <p class="texto-acordeon" style="display:none;">Creemos en el poder y el respeto por la naturaleza. Nuestros productos han sido sometidos a rigurosas pruebas dermatológicas.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NATURALES -->
+  <div class="naturales">
+    <div class="naturales-fotos">
+      <div class="bg-verde">🌱</div>
+      <div class="bg-naranja">🍊</div>
+      <div class="bg-amarillo">🫒</div>
+      <div class="bg-verde">🌿</div>
+    </div>
+    <div class="naturales-texto">
+      <h2>Productos Naturales</h2>
+      <p>La mejor fórmula para hidratar y cuidar tu piel puede estar en tu propia mesa, en algunos de los alimentos que forman parte de tu dieta diaria.</p>
+      <hr class="linea-divisora">
+      <h3>Vitamina C</h3>
+      <p>Reduce la acción de los radicales libres inducidos por los rayos solares, previniendo el envejecimiento prematuro de la piel.</p>
+      <hr class="linea-divisora">
+      <h3>Aloe Vera</h3>
+      <p>El aloe es una planta que produce sustancias utilizadas en productos para el cuidado de la salud, ideal para tratar quemaduras, psoriasis y acné.</p>
+    </div>
+  </div>
+
+  <!-- QUE QUIERES ENCONTRAR -->
+  <div class="que-seccion">
+    <h2 class="titulo-seccion" style="padding: 0;">¿Qué Quieres Encontrar?</h2>
+    <div class="que-cards">
+
+      <div class="que-card">
+        <div class="foto bg-rosa">💆‍♀️</div>
+        <div class="texto-overlay">
+          <h3>Tu rostro</h3>
+          <p>Amor propio es consentirte con una rutina de skincare para proteger la salud de tu piel.</p>
+        </div>
+        <div class="ver-mas">
+          <a href="#">Ver más</a>
+          <div class="boton-flecha">→</div>
+        </div>
+      </div>
+
+      <div class="que-card">
+        <div class="foto bg-azul">🧖‍♀️</div>
+        <div class="texto-overlay">
+          <h3>Tu Piel</h3>
+          <p>El cuidado de la piel implica mantenerla limpia, hidratada y protegida para prevenir daños.</p>
+        </div>
+        <div class="ver-mas">
+          <a href="#">Ver más</a>
+          <div class="boton-flecha">→</div>
+        </div>
+      </div>
+
+      <div class="que-card">
+        <div class="foto bg-amarillo">💇‍♀️</div>
+        <div class="texto-overlay">
+          <h3>Tu Cabello</h3>
+          <p>El cuidado del cabello involucra la limpieza, hidratación y el uso adecuado de productos.</p>
+        </div>
+        <div class="ver-mas">
+          <a href="#">Ver más</a>
+          <div class="boton-flecha">→</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONTACTO -->
+  <div class="contacto" id="contacto">
+    <h2>Pongámonos en Contacto</h2>
+    <div class="formulario">
+      <label for="inputEmail">Email</label>
+      <input type="email" id="inputEmail" placeholder="example@email.com">
+
+      <label for="inputNombre">Nombre</label>
+      <input type="text" id="inputNombre" placeholder="Tu nombre completo">
+
+      <label for="inputMensaje">Mensaje</label>
+      <textarea id="inputMensaje" placeholder="Escribe tu mensaje aquí..."></textarea>
+
+      <button onclick="enviarFormulario()">Enviar</button>
+      <div id="mensajeContacto" style="display:none; margin-top:12px; padding:12px; background:#d4edda; border-radius:8px; color:#3d7a42; font-size:15px;"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-newsletter">
+      <h3>Regístrate para recibir<br>las novedades más recientes</h3>
+      <input type="email" id="emailSuscripcion" placeholder="Escribe tu e-mail">
+      <button onclick="suscribir()">SUBSCRIBE</button>
+      <div id="mensajeSuscripcion" style="margin-top:10px; font-size:14px; color:#3d8b3d; display:none;"></div>
+    </div>
+
+    <div class="footer-links">
+      <a href="#">Pedidos y soporte</a>
+      <a href="#">Q&A</a>
+      <a href="#">Política de ventas</a>
+      <a href="#">Política privada</a>
+    </div>
+
+    <div class="footer-redes">
+      <a href="#" class="icono-red">f</a>
+      <a href="#" class="icono-red">𝕏</a>
+      <a href="#" class="icono-red">📷</a>
+    </div>
+  </footer>
+
+  <!-- TOAST (notificación flotante) -->
+  <div id="toast"></div>
+
+  <script>
+
+    /* ============================================
+       DERMAGLOW – app.js
+       Funciones interactivas del sitio web
+    ============================================ */
+
+    /* --------------------------------------------------
+       FUNCIÓN AUXILIAR: mostrar toast (notificación)
+       Algoritmo:
+       1. Recibir el mensaje a mostrar
+       2. Escribir el mensaje en el elemento toast
+       3. Mostrar el toast con animación (clase 'visible')
+       4. Esperar 2.5 segundos
+       5. Ocultar el toast quitando la clase 'visible'
+    -------------------------------------------------- */
+    function mostrarToast(mensaje) {
+      var toast = document.getElementById('toast');
+      toast.textContent = mensaje;
+      toast.classList.add('visible');
+      setTimeout(function() {
+        toast.classList.remove('visible');
+      }, 2500);
+    }
+
+
+    /* --------------------------------------------------
+       FUNCIÓN 1: buscar()
+       Permite buscar productos desde la barra de búsqueda
+       Algoritmo:
+       1. Leer el texto escrito en el campo de búsqueda
+       2. Verificar si el campo está vacío
+          - SI está vacío → mostrar mensaje de error
+          - NO está vacío → continuar
+       3. Mostrar mensaje con el término buscado
+       4. Limpiar el campo de búsqueda
+    -------------------------------------------------- */
+    function buscar() {
+      var campo = document.getElementById('campoBusqueda');
+      var termino = campo.value.trim();
+      var resultado = document.getElementById('resultadoBusqueda');
+
+      // Paso 2: validar que no esté vacío
+      if (termino === '') {
+        mostrarToast('⚠️ Por favor escribe algo para buscar.');
+        return;
+      }
+
+      // Paso 3: mostrar resultado
+      resultado.style.display = 'block';
+      resultado.textContent = '🔍 Mostrando resultados para: "' + termino + '"';
+
+      // Paso 4: limpiar campo
+      campo.value = '';
+
+      // Ocultar resultado después de 3 segundos
+      setTimeout(function() {
+        resultado.style.display = 'none';
+      }, 3000);
+    }
+
+
+    /* --------------------------------------------------
+       FUNCIÓN 2: toggleFav(btn)
+       Activa o desactiva el favorito de un producto
+       Algoritmo:
+       1. Recibir el botón que fue presionado
+       2. Verificar si el botón ya tiene la clase 'activo'
+          - SI tiene la clase → el producto ya era favorito
+            a. Quitar clase 'activo'
+            b. Cambiar ícono a corazón vacío ♡
+            c. Mostrar mensaje "eliminado de favoritos"
+          - NO tiene la clase → agregar a favoritos
+            a. Agregar clase 'activo'
+            b. Cambiar ícono a corazón lleno ♥
+            c. Mostrar mensaje "añadido a favoritos"
+    -------------------------------------------------- */
+    function toggleFav(btn) {
+      if (btn.classList.contains('activo')) {
+        // Quitar de favoritos
+        btn.classList.remove('activo');
+        btn.textContent = '♡';
+        mostrarToast('🤍 Eliminado de favoritos');
+      } else {
+        // Agregar a favoritos
+        btn.classList.add('activo');
+        btn.textContent = '♥';
+        mostrarToast('❤️ Añadido a favoritos');
+      }
+    }
+
+
+    /* --------------------------------------------------
+       FUNCIÓN 3: comprar(event, nombreProducto)
+       Simula agregar un producto al carrito
+       Algoritmo:
+       1. Cancelar la navegación del enlace (preventDefault)
+       2. Recibir el nombre del producto
+       3. Mostrar notificación con el nombre del producto
+    -------------------------------------------------- */
+    function comprar(event, nombreProducto) {
+      event.preventDefault();
+      mostrarToast('🛒 "' + nombreProducto + '" añadido al carrito');
+    }
+
+
+    /* --------------------------------------------------
+       FUNCIÓN 4: toggleAcordeon(circulo)
+       Muestra u oculta el texto de cada ítem destacado
+       Algoritmo:
+       1. Recibir el círculo que fue presionado
+       2. Buscar el párrafo hermano dentro del mismo ítem
+       3. Verificar si el círculo tiene la clase 'abierto'
+          - SI está abierto → cerrar
+            a. Quitar clase 'abierto' del círculo
+            b. Cambiar texto del círculo a "+"
+            c. Ocultar el párrafo (display: none)
+          - NO está abierto → abrir
+            a. Agregar clase 'abierto' al círculo
+            b. Cambiar texto del círculo a "−"
+            c. Mostrar el párrafo (display: block)
+    -------------------------------------------------- */
+    function toggleAcordeon(circulo) {
+      // Buscar el párrafo dentro del mismo destacado-item
+      var item = circulo.parentElement;
+      var parrafo = item.querySelector('.texto-acordeon');
+
+      if (circulo.classList.contains('abierto')) {
+        // Cerrar
+        circulo.classList.remove('abierto');
+        circulo.textContent = '+';
+        parrafo.style.display = 'none';
+      } else {
+        // Abrir
+        circulo.classList.add('abierto');
+        circulo.textContent = '−';
+        parrafo.style.display = 'block';
+      }
+    }
+
+
+    /* --------------------------------------------------
+       FUNCIÓN 5: enviarFormulario()
+       Valida y envía el formulario de contacto
+       Algoritmo:
+       1. Leer los valores de los campos email, nombre y mensaje
+       2. Verificar que ningún campo esté vacío
+          - SI alguno está vacío → mostrar error y detener
+       3. Verificar que el email tenga formato válido (contiene @ y .)
+          - SI formato inválido → mostrar error y detener
+       4. Mostrar mensaje de éxito
+       5. Limpiar todos los campos del formulario
+    -------------------------------------------------- */
+    function enviarFormulario() {
+      var email   = document.getElementById('inputEmail').value.trim();
+      var nombre  = document.getElementById('inputNombre').value.trim();
+      var mensaje = document.getElementById('inputMensaje').value.trim();
+      var div     = document.getElementById('mensajeContacto');
+
+      // Paso 2: validar campos vacíos
+      if (email === '' || nombre === '' || mensaje === '') {
+        div.style.display = 'block';
+        div.style.background = '#f8d7da';
+        div.style.color = '#721c24';
+        div.textContent = '⚠️ Por favor completa todos los campos.';
+        return;
+      }
+
+      // Paso 3: validar formato de email
+      if (!email.includes('@') || !email.includes('.')) {
+        div.style.display = 'block';
+        div.style.background = '#f8d7da';
+        div.style.color = '#721c24';
+        div.textContent = '⚠️ Por favor ingresa un email válido.';
+        return;
+      }
+
+      // Paso 4: mostrar éxito
+      div.style.display = 'block';
+      div.style.background = '#d4edda';
+      div.style.color = '#3d7a42';
+      div.textContent = '✅ ¡Mensaje enviado con éxito! Te contactaremos pronto, ' + nombre + '.';
+
+      // Paso 5: limpiar campos
+      document.getElementById('inputEmail').value   = '';
+      document.getElementById('inputNombre').value  = '';
+      document.getElementById('inputMensaje').value = '';
+
+      // Ocultar mensaje de éxito después de 4 segundos
+      setTimeout(function() {
+        div.style.display = 'none';
+      }, 4000);
+    }
+
+
+    /* --------------------------------------------------
+       FUNCIÓN 6: suscribir()
+       Valida el email e inscribe al usuario al newsletter
+       Algoritmo:
+       1. Leer el email ingresado en el footer
+       2. Verificar que el campo no esté vacío
+          - SI está vacío → mostrar error
+       3. Verificar que el email tenga formato válido
+          - SI formato inválido → mostrar error
+       4. Mostrar mensaje de suscripción exitosa
+       5. Limpiar el campo de email
+    -------------------------------------------------- */
+    function suscribir() {
+      var input   = document.getElementById('emailSuscripcion');
+      var email   = input.value.trim();
+      var mensaje = document.getElementById('mensajeSuscripcion');
+
+      // Paso 2: campo vacío
+      if (email === '') {
+        mensaje.style.display = 'block';
+        mensaje.style.color = '#c0392b';
+        mensaje.textContent = '⚠️ Escribe tu email primero.';
+        return;
+      }
+
+      // Paso 3: formato inválido
+      if (!email.includes('@') || !email.includes('.')) {
+        mensaje.style.display = 'block';
+        mensaje.style.color = '#c0392b';
+        mensaje.textContent = '⚠️ Email no válido. Ejemplo: nombre@correo.com';
+        return;
+      }
+
+      // Paso 4: suscripción exitosa
+      mensaje.style.display = 'block';
+      mensaje.style.color = '#3d8b3d';
+      mensaje.textContent = '✅ ¡Suscripción exitosa! Bienvenida a DermaGlow.';
+
+      // Paso 5: limpiar campo
+      input.value = '';
+
+      // Ocultar mensaje después de 4 segundos
+      setTimeout(function() {
+        mensaje.style.display = 'none';
+      }, 4000);
+    }
+
+  </script>
+
+</body>
+</html>
